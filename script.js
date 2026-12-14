@@ -6,10 +6,10 @@ const projects = [
     label: 'PRODUCT CONCEPT', brand: 'h.', headline: 'Your next chapter<br>starts here.', copy: 'A more thoughtful way to move through the home loan journey.', cta: 'Explore your journey'
   },
   {
-    sector: 'EDTECH / LEARNING MANAGEMENT', title: 'Learning built<br>for the real world.',
-    description: 'A learning experience shaped around the pace, practical needs and confidence of nursing students.',
-    focus: 'Nursing LMS · UX and UI', approach: 'End-to-end product design', visual: 'visual-nursing',
-    label: 'LEARNING EXPERIENCE', brand: 'NURSE / LEARN', headline: 'Practice with<br>confidence.', copy: 'Build knowledge one focused lesson at a time.', cta: 'Continue learning'
+    sector: 'PROPERTY TECH / PERSONAL PROJECT', title: 'Less chaos.<br>More room to grow.',
+    description: 'StayFLO helps independent PG and hostel owners bring tenants, rooms, rent, expenses and staff coordination into one manageable workflow.',
+    focus: 'Property operations · Owner + tenant tools', approach: 'User interviews, product strategy & end-to-end design', visual: 'visual-stayflo', caseStudy: true,
+    label: 'PERSONAL PROJECT', brand: 'StayFLO', headline: 'Run your place.<br>With clarity.', copy: 'A calmer way to manage everyday property work.', cta: 'View overview'
   },
   {
     sector: 'INSURANCE', title: 'Making insurance<br>easier to navigate.',
@@ -41,6 +41,10 @@ function chooseProject(index) {
   document.querySelector('#project-description').textContent = project.description;
   document.querySelector('#project-focus').textContent = project.focus;
   document.querySelector('#project-outcome').textContent = project.approach;
+  const caseLink = document.querySelector('#project-case-link');
+  const footnote = document.querySelector('#project-footnote');
+  caseLink.hidden = !project.caseStudy;
+  footnote.hidden = Boolean(project.caseStudy);
   visual.className = `project-visual ${project.visual}`;
   visual.innerHTML = `<div class="visual-label">${project.label}<span>${String(index + 1).padStart(2, '0')} — 04</span></div><div class="mini-product"><div class="mini-brand">${project.brand}</div><div class="mini-heading">${project.headline}</div><div class="mini-copy">${project.copy}</div><div class="mini-bars"><i></i><i></i><i></i></div><div class="mini-button">${project.cta} ↗</div></div>`;
 }
